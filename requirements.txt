@@ -1,9 +1,48 @@
-httpx>=0.28.1
-mcp[cli]>=1.30.0,<2
-pillow>=13.0.0
-pypdf>=4.0.0
-python-dotenv>=1.2.2
-python-json-logger>=3.3.0
-qrcode>=8.2
-telethon>=1.45.0
-typing-extensions>=4.14.1
+# Kutubxonalar 2026-12-21 holatida qotirilgan (shu kuni Render'da ishlab turgan versiyalar).
+# Oraliqlar pyproject.toml da. Yangilash: uv pip compile --universal --python-version 3.13
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+attrs==26.1.0
+certifi==2026.11.20
+cffi==2.1.1 ; platform_python_implementation != 'PyPy'
+click==8.5.1 ; sys_platform != 'emscripten'
+colorama==0.4.6 ; sys_platform == 'win32'
+cryptography==51.0.1
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
+httpx-sse==0.4.3
+idna==3.22
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+markdown-it-py==4.4.0
+mcp==1.30.0
+mdurl==0.1.2
+pillow==13.0.0
+pyaes==1.6.1
+pyasn1==0.6.5
+pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+pydantic==2.14.4
+pydantic-core==2.50.5
+pydantic-settings==2.16.4
+pygments==2.21.0
+pyjwt==2.15.1
+pypdf==7.4.2
+python-dotenv==1.2.4
+python-json-logger==4.2.0
+python-multipart==0.0.37
+pywin32==312 ; sys_platform == 'win32'
+qrcode==8.3.1
+referencing==0.37.0
+rich==15.0.0
+rpds-py==2026.9.1
+rsa==4.9.1
+shellingham==1.5.4
+sse-starlette==4.0.1
+starlette==1.11.2
+telethon==1.46.0
+typer==0.29.5
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+uvicorn==0.58.0 ; sys_platform != 'emscripten'
