@@ -610,14 +610,16 @@ async def test_transcribe_via_telegram_concurrent_calls_get_their_own_text(premi
 
 
 @pytest.mark.asyncio
-async def test_transcribe_via_telegram_requires_premium(monkeypatch):
+async def test_transcribe_via_telegram_asks_telegram_without_premium(monkeypatch):
+    # Accounts without Premium have a free weekly allowance: the request goes out
+    # and Telegram decides.
     monkeypatch.setattr(transcription, "account_is_premium", _async_return(False))
-    client = _FakeTelegramClient([])
+    client = _FakeTelegramClient([SimpleNamespace(pending=False, text="hello")])
 
     result = await transcription._transcribe_via_telegram(client, object(), SimpleNamespace(id=1))
 
-    assert result == {"status": "premium_required"}
-    assert client.calls == 0  # never even attempted the RPC
+    assert result == {"status": "ok", "text": "hello"}
+    assert client.calls == 1
 
 
 @pytest.mark.asyncio
@@ -822,17 +824,18 @@ async def test_transcribe_via_telegram_takes_no_slot_when_the_floodgate_is_off(
 
 
 @pytest.mark.asyncio
-async def test_transcribe_via_telegram_checks_premium_before_taking_a_slot(
+async def test_transcribe_via_telegram_premium_refusal_from_telegram(
     monkeypatch, account_label
 ):
     monkeypatch.setattr(transcription, "account_is_premium", _async_return(False))
-    client = _FakeTelegramClient([])
+    monkeypatch.setattr(transcription, "is_premium_rpc_error", lambda e: True)
+    client = _FakeTelegramClient([RuntimeError("PREMIUM_ACCOUNT_REQUIRED")])
 
     result = await transcription._transcribe_via_telegram(client, object(), SimpleNamespace(id=1))
 
     assert result == {"status": "premium_required"}
     gate, _ = runtime._floodgate()
-    assert gate.snapshot(account_label)["categories"]["transcribe"]["used"] == 0
+    assert gate.snapshot(account_label)["categories"]["transcribe"]["used"] == 1
 
 
 @pytest.mark.asyncio

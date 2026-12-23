@@ -1129,8 +1129,8 @@ async def test_prefetch_stops_on_a_flood_wait(monkeypatch, wire, acc):
         wire.client, _transcribe_request().peer, ERR_CHAT_ID, [_voice_msg(id=i) for i in (1, 2, 3)]
     )
 
-    assert len(wire.sent) == 1
-    assert checked == [1]  # the other two recordings were not even looked at
+    assert len(wire.sent) == 1  # the other two recordings were not even sent
+    assert checked == []  # no Premium check up front any more
     assert all(transcription.get_cached_transcript(ERR_CHAT_ID, i) is None for i in (1, 2, 3))
 
 
