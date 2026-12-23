@@ -560,9 +560,8 @@ async def _transcribe_via_telegram(cl, entity, msg) -> dict:
     Every send, including Telethon's own repeats, takes a floodgate slot right
     before it goes out, and a FloodWait is returned at once instead of slept through.
     """
-    # No Premium check up front: Telegram gives accounts without Premium a small
-    # weekly allowance of free transcriptions and refuses with a PREMIUM error
-    # itself once it is used up (handled below).
+    if not await account_is_premium(cl):
+        return {"status": "premium_required"}
     peer = await cl.get_input_entity(entity)
 
     # Final texts by transcription_id. The handler is installed before the
